@@ -48,6 +48,9 @@ jobs:
       publish-env: ${{ inputs.publish-env }}
       docset-path: ${{ inputs.docset-path }}
       shared-paths: ${{ inputs.shared-paths }}
+      # Not used for this repository: the xref-hash-validator reports broken anchors in the older
+      # version branches that the publish build also reads.
+      antora-extensions-exclude: '@neo4j-antora/xref-hash-validator'
 
   # Hand off to docs-publish to publish the PDF. The docset and version
   # come from docs-build-pdf, which reads them from the build path of the PDF.
