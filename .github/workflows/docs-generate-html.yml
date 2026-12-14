@@ -28,6 +28,9 @@ jobs:
       build-ref: ${{ github.ref_name }}
       fetch-depth: 0
       publish-env: ${{ inputs.publish-env }}
+      # Not used for this repository: the xref-hash-validator reports broken anchors in the older
+      # version branches that the publish build also reads.
+      antora-extensions-exclude: '@neo4j-antora/xref-hash-validator'
 
   docs-verify:
     name: Verify HTML
