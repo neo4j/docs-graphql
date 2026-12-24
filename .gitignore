@@ -19,10 +19,12 @@
 .idea
 .java-version
 .mailmap
+.package-lock.json
 .project
 .scala_dependencies
 .settings
 .shell_history
+.vscode
 Thumbs.db
 \#*
 bin/teamcity/
@@ -34,5 +36,6 @@ tags
 target/
 
 # node modules
+package-lock.json
 node_modules/
 .env
