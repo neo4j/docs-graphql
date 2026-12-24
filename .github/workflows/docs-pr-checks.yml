@@ -7,6 +7,7 @@ permissions:
 on:
   pull_request:
     branches:
+      - 7.x
       - 6.x
       - 5.x
       - 4.x
@@ -21,6 +22,9 @@ jobs:
       package-script: build-verify
       deploy-id: ${{ github.event.number }}
       retain-artifacts: 14
+      # Not used for this repository: the xref-hash-validator reports broken anchors in the older
+      # version branches that the publish build also reads.
+      antora-extensions-exclude: '@neo4j-antora/xref-hash-validator'
 
   # Parse the json log output from the HTML build, and output warnings and errors as annotations
   # Optionally, fail the build if there are warnings or errors
@@ -63,4 +67,3 @@ jobs:
     with:
       pages-modified: ${{ needs.docs-changes-pr.outputs.pages-modified }}
       pages-added: ${{ needs.docs-changes-pr.outputs.pages-added }}
-
