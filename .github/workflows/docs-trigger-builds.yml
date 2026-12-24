@@ -17,12 +17,17 @@ on:
     - '5.x'
     - '4.x'
     - '3.x'
+    # The publish playbook lives here, so a change to it needs a prod build.
+    - 'release'
   workflow_dispatch:
 
 jobs:
   trigger:
     name: Trigger builds
     uses: neo4j/docs-tools/.github/workflows/reusable-docs-trigger-builds.yml@v2
+    with:
+      # No PDF from release: its pages are not published and are out of date.
+      pdf: ${{ github.ref_name != 'release' }}
     # Inputs you can add:
     # with:
     #   # docs-dir: the path in the repo that contains the documentation source. You only need
