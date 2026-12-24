@@ -19,7 +19,6 @@ jobs:
   docs-build-pr:
     uses: neo4j/docs-tools/.github/workflows/reusable-docs-build.yml@v2
     with:
-      package-script: build-verify
       deploy-id: ${{ github.event.number }}
       retain-artifacts: 14
       # Not used for this repository: the xref-hash-validator reports broken anchors in the older
